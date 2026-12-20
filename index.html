@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>GitHub Daily</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">منظم العمل اليومي</p>
+          <h1>GitHub Daily</h1>
+        </div>
+        <p id="today" class="today"></p>
+      </header>
+
+      <section class="repo-panel" aria-label="إعدادات المستودع">
+        <label for="repo-input">المستودع</label>
+        <div class="repo-controls">
+          <input id="repo-input" value="au6ai/github-daily" placeholder="owner/repository" dir="ltr" />
+          <button id="load-repo" type="button" class="primary">تحميل المهام</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="layout">
+        <div class="workspace">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">خطة اليوم</p>
+              <h2>المهام النشطة</h2>
+            </div>
+            <span id="progress" class="progress"></span>
+          </div>
+
+          <form id="task-form" class="task-form">
+            <input id="task-input" aria-label="إضافة مهمة" placeholder="أضف مهمة لليوم..." />
+            <button type="submit" aria-label="إضافة">+</button>
+          </form>
+
+          <div id="task-list" class="task-list"></div>
+        </div>
+
+        <aside class="issues-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">من GitHub</p>
+              <h2>المشكلات المفتوحة</h2>
+            </div>
+          </div>
+          <div id="issue-list" class="issue-list">
+            <p class="empty">حمّل مستودعاً لعرض مشكلات اليوم.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,295 @@
+:root {
+  color-scheme: dark;
+  --bg: #090d18;
+  --panel: #111827;
+  --panel-2: #172033;
+  --line: #263149;
+  --text: #edf2ff;
+  --muted: #98a5bd;
+  --accent: #7c8cff;
+  --accent-2: #56d6ba;
+  --danger: #ff7b91;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(124, 140, 255, 0.12), transparent 28rem),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 38px 0 64px;
+}
+
+.topbar,
+.repo-controls,
+.section-heading,
+.task-row,
+.issue-row {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.section-heading,
+.issue-row {
+  justify-content: space-between;
+}
+
+.topbar {
+  margin-bottom: 24px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+}
+
+.eyebrow {
+  margin-bottom: 7px;
+  color: var(--accent-2);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.today,
+.status,
+.empty {
+  color: var(--muted);
+}
+
+.today {
+  margin-bottom: 0;
+}
+
+.repo-panel,
+.workspace,
+.issues-panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(17, 24, 39, 0.88);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.repo-panel {
+  margin-bottom: 18px;
+  padding: 16px;
+}
+
+.repo-panel label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.repo-controls {
+  gap: 8px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  outline: none;
+  background: #0d1423;
+  color: var(--text);
+  padding: 12px 14px;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124, 140, 255, 0.12);
+}
+
+button {
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.primary {
+  flex: 0 0 auto;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 18px;
+  font-weight: 800;
+}
+
+.status {
+  min-height: 19px;
+  margin: 9px 2px -5px;
+  font-size: 0.82rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 18px;
+}
+
+.workspace,
+.issues-panel {
+  min-height: 430px;
+  padding: 22px;
+}
+
+.progress {
+  color: var(--accent-2);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  gap: 8px;
+  margin: 22px 0 12px;
+}
+
+.task-form button {
+  background: var(--accent-2);
+  color: #071612;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.task-list,
+.issue-list {
+  display: grid;
+  gap: 8px;
+}
+
+.task-row {
+  gap: 11px;
+  border-bottom: 1px solid rgba(38, 49, 73, 0.65);
+  padding: 13px 2px;
+}
+
+.task-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent-2);
+}
+
+.task-row.completed .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-title {
+  flex: 1;
+}
+
+.delete-task,
+.issue-action {
+  background: transparent;
+  color: var(--muted);
+}
+
+.delete-task {
+  font-size: 1.1rem;
+}
+
+.issue-row {
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+  background: rgba(23, 32, 51, 0.55);
+}
+
+.issue-copy {
+  min-width: 0;
+}
+
+.issue-title {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.issue-meta {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.issue-action {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  color: var(--accent-2);
+  font-size: 1.1rem;
+}
+
+.empty {
+  margin: 30px 0;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 24px, 1180px);
+    padding-top: 24px;
+  }
+
+  .topbar {
+    align-items: flex-end;
+  }
+
+  .today {
+    max-width: 150px;
+    text-align: left;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace,
+  .issues-panel {
+    min-height: auto;
+  }
+
+  .repo-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

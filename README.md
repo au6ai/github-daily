@@ -1,5 +1,3 @@
-# github-daily
-A lightweight daily organizer for GitHub issues and tasks
 # GitHub Daily
 
 A lightweight, dependency-free daily organizer for GitHub issues.
